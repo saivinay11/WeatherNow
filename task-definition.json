@@ -1,0 +1,51 @@
+{
+  "family": "weathernow-task",
+  "networkMode": "awsvpc",
+  "requiresCompatibilities": ["FARGATE"],
+  "cpu": "256",
+  "memory": "512",
+  "executionRoleArn": "arn:aws:iam::515966540588:role/ecsTaskExecutionRole",
+  "containerDefinitions": [
+    {
+      "name": "weathernow-container",
+      "image": "515966540588.dkr.ecr.us-east-1.amazonaws.com/weathernow:latest",
+      "portMappings": [
+        {
+          "containerPort": 80,
+          "protocol": "tcp",
+          "hostPort": 80
+        }
+      ],
+      "essential": true,
+      "logConfiguration": {
+        "logDriver": "awslogs",
+        "options": {
+          "awslogs-group": "/ecs/weathernow",
+          "awslogs-region": "us-east-1",
+          "awslogs-stream-prefix": "ecs",
+          "awslogs-create-group": "true"
+        }
+      },
+      "healthCheck": {
+        "command": [
+          "CMD-SHELL",
+          "wget --no-verbose --tries=1 --spider http://localhost/health || exit 1"
+        ],
+        "interval": 30,
+        "timeout": 5,
+        "retries": 3,
+        "startPeriod": 60
+      },
+      "environment": [
+        {
+          "name": "NGINX_HOST",
+          "value": "localhost"
+        },
+        {
+          "name": "NGINX_PORT",
+          "value": "80"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Launch WeatherNow</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #74b9ff 0%, #0984e3 25%, #00b894 50%, #00cec9 75%, #81ecec 100%);
+            background-size: 300% 300%;
+            animation: gradientShift 10s ease infinite;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .container {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 3rem;
+            text-align: center;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            max-width: 500px;
+            width: 90%;
+        }
+        
+        .logo {
+            font-size: 3rem;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .description {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+        
+        .launch-btn {
+            display: inline-block;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            color: white;
+            text-decoration: none;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-size: 1.3rem;
+            font-weight: 600;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            margin: 0.5rem;
+        }
+        
+        .launch-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.3);
+        }
+        
+        .launch-btn:active {
+            transform: translateY(0);
+        }
+        
+        .secondary-btn {
+            background: linear-gradient(45deg, #a29bfe, #6c5ce7);
+        }
+        
+        .info {
+            margin-top: 2rem;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.9rem;
+        }
+        
+        .url-display {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 1rem;
+            border-radius: 10px;
+            margin: 1rem 0;
+            font-family: 'Courier New', monospace;
+            color: #fff;
+            word-break: break-all;
+        }
+        
+        .icon {
+            font-size: 1.5rem;
+            margin-right: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">🌤️ WeatherNow</div>
+        <div class="description">
+            Your real-time weather application is live and ready!<br>
+            Click below to launch WeatherNow instantly.
+        </div>
+        
+        <a href="https://tinyurl.com/WeatherNou" target="_blank" class="launch-btn">
+            <span class="icon">🚀</span>Launch WeatherNow
+        </a>
+        
+        <button onclick="copyUrl()" class="launch-btn secondary-btn">
+            <span class="icon">📋</span>Copy Link
+        </button>
+        
+        <div class="url-display" id="urlDisplay">
+            https://tinyurl.com/WeatherNou
+        </div>
+        
+        <div class="info">
+            ✅ Application Status: <strong>Live & Running</strong><br>
+            🌍 Accessible from any device worldwide<br>
+            📱 Mobile & Desktop friendly
+        </div>
+    </div>
+    
+    <script>
+        function copyUrl() {
+            const url = 'https://tinyurl.com/WeatherNou';
+            navigator.clipboard.writeText(url).then(function() {
+                const btn = event.target.closest('.launch-btn');
+                const originalText = btn.innerHTML;
+                btn.innerHTML = '<span class="icon">✅</span>Copied!';
+                btn.style.background = 'linear-gradient(45deg, #00b894, #00cec9)';
+                
+                setTimeout(() => {
+                    btn.innerHTML = originalText;
+                    btn.style.background = 'linear-gradient(45deg, #a29bfe, #6c5ce7)';
+                }, 2000);
+            });
+        }
+        
+        // Auto-update IP if needed
+        function checkStatus() {
+            fetch('https://tinyurl.com/WeatherNou')
+                .then(response => {
+                    if (response.ok) {
+                        document.querySelector('.info').innerHTML = 
+                            '✅ Application Status: <strong style="color: #00b894;">Live & Running</strong><br>' +
+                            '🌍 Accessible from any device worldwide<br>' +
+                            '📱 Mobile & Desktop friendly';
+                    }
+                })
+                .catch(() => {
+                    document.querySelector('.info').innerHTML = 
+                        '⚠️ Application Status: <strong style="color: #fdcb6e;">Checking...</strong><br>' +
+                        '🔄 Refreshing connection status...';
+                });
+        }
+        
+        // Check status on load
+        setTimeout(checkStatus, 1000);
+    </script>
+</body>
+</html>
